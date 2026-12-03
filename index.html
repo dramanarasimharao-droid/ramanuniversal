@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raman Universal · English Learning Hub</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  
+  <header class="top-header-bar">
+    <div class="top-bar-left">
+      <div class="top-bar-breadcrumb">RAMAN UNIVERSAL · ENGLISH LEARNING HUB</div>
+    </div>
+    <div class="top-bar-right">
+      <a href="grammar.html" class="btn-outline-pill" style="padding: 8px 16px; font-size: 13px;">📖 Grammar Topics</a><a href="shop.html" class="btn-pill" style="padding: 8px 18px; font-size: 13px;">🛍️ All Materials (40% Off)</a>
+    </div>
+  </header>
+
+  <main class="workarea">
+    <!-- Top Product Sample Slides Carousel (Above Welcome Banner) -->
+    <section class="sample-carousel-wrap" id="sample-carousel" aria-label="Product Sample Slides Showcase">
+      <div class="sample-carousel-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="sample-live-dot"></span>
+          <span class="eyebrow" style="margin-bottom: 0;">SAMPLE SLIDES &amp; MATERIALS PREVIEW</span>
+        </div>
+        <div class="sample-counter" id="sample-counter">Slide 1 of 5</div>
+      </div>
+
+      <div class="sample-stage" id="sample-stage">
+        <!-- Rendered dynamically by initHomePage() -->
+      </div>
+
+      <div class="sample-controls">
+        <div class="sample-dots" id="sample-dots"></div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" class="sample-nav-btn" onclick="prevSampleSlide()" aria-label="Previous Slide">← Prev</button>
+          <button type="button" class="sample-nav-btn" onclick="nextSampleSlide()" aria-label="Next Slide">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Welcome Banner (No duplicate profile card) -->
+    <section class="web-hero web-hero-single">
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+          <img src="assets/images/logo.png" alt="R Logo" style="width: 36px; height: 36px;" />
+          <div class="web-hero-eyebrow" style="margin-bottom: 0;">WELCOME TO ENGLISH LEARNING HUB</div>
+        </div>
+        <h1 class="web-hero-title">Learn easily. <span>Teach easily.</span> Save time.</h1>
+        <p class="web-hero-desc" style="max-width: 820px;">
+          Ready-made English learning and teaching materials for Class VI to X—animated lesson PPTs, 25 grammar chapters, printable worksheets, study guides, and exam-style question papers delivered straight to your email.
+        </p>
+        <div class="web-hero-actions">
+          <a href="shop.html" class="btn-pill" style="padding: 13px 26px; font-size: 15px;">🛍️ Explore All Materials</a>
+          <a href="catalog.html?type=ppts" class="btn-outline-pill" style="padding: 13px 24px; font-size: 15px;">📽️ Browse Lesson PPTs</a>
+          <button type="button" class="btn-outline-pill" style="padding: 13px 22px; font-size: 15px;" onclick="openCheckout('Free Sample Lesson PPT', 0, PAYMENT_LINKS.freeSample)">⬇ Try Free Sample</button>
+          <a href="nouns.html" class="btn-outline-pill" style="padding: 13px 22px; font-size: 15px;">🧠 Free Grammar Quizzes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rotating Quotation Banner -->
+    <section class="quote-card" id="quote-card" title="Click for next quote">
+      <div class="quote-top-row">
+        <div class="quote-mark">“</div>
+        <div class="quote-text" id="quote-text">Learn easily. Teach easily. Save time.</div>
+      </div>
+      <div class="quote-bottom-row">
+        <div class="quote-author" id="quote-author">— Raman Sir</div>
+        <div class="quote-dots" id="quote-dots"></div>
+      </div>
+    </section>
+
+    <!-- What You Will Find (5-Column Full Workarea Grid) -->
+    <section class="section-block">
+      <div class="eyebrow">WHAT YOU WILL FIND</div>
+      <h2 class="page-headline" style="margin-bottom: 22px;">Everything for English, Class VI to X</h2>
+
+      <div class="grid-5">
+        <a href="grammar.html" class="card card-hover">
+          <div class="icon-badge">📖</div>
+          <div class="feature-title">Grammar Topics</div>
+          <div class="feature-sub">Simple explanations, examples, practice and quizzes</div>
+        </a>
+
+        <a href="catalog.html?type=ppts" class="card card-hover">
+          <div class="icon-badge">📽️</div>
+          <div class="feature-title">Lesson PPTs &amp; Decks</div>
+          <div class="feature-sub">Ready-to-use animated slides for the classroom</div>
+        </a>
+
+        <a href="catalog.html?type=worksheets" class="card card-hover">
+          <div class="icon-badge">📝</div>
+          <div class="feature-title">Worksheets</div>
+          <div class="feature-sub">Printable practice sheets for every topic</div>
+        </a>
+
+        <a href="catalog.html?type=materials" class="card card-hover">
+          <div class="icon-badge">📚</div>
+          <div class="feature-title">Study Materials</div>
+          <div class="feature-sub">Clear notes and guides for students and teachers</div>
+        </a>
+
+        <a href="catalog.html?type=papers" class="card card-hover">
+          <div class="icon-badge">❓</div>
+          <div class="feature-title">Question Papers</div>
+          <div class="feature-sub">Exam-style practice papers and unit tests</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- How I Teach (3-Column Full Workarea Grid) -->
+    <section class="section-block">
+      <div class="eyebrow">HOW I TEACH</div>
+      <h2 class="page-headline" style="margin-bottom: 22px;">Three things I hold on to in every lesson</h2>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="principle-title">Real knowledge, not only marks</div>
+          <div class="principle-body">
+            Marks matter, but I want my students to really understand English grammar and carry it into life. When the grammar is clear, the marks follow.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="principle-title">Simple first</div>
+          <div class="principle-body">
+            Every rule starts with a plain explanation and an everyday example. Hard terms come only after the idea is clear.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="principle-title">Respect the teacher’s time</div>
+          <div class="principle-body">
+            I know how many hours teachers spend making slides and worksheets. These materials are ready to use, so that time goes back to teaching.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact (2x2 Grid across Full Workarea) -->
+    <section class="section-block">
+      <div class="eyebrow">CONTACT</div>
+      <h2 class="page-headline" style="margin-bottom: 22px;">Get in touch</h2>
+
+      <div class="grid-2">
+        <div class="contact-card">
+          <div class="icon-badge" style="margin-bottom: 0;">▶️</div>
+          <a href="https://www.youtube.com/@RUEnglishGrammar" target="_blank" rel="noopener">
+            <div class="contact-label">YOUTUBE</div>
+            <div class="contact-val">@RUEnglishGrammar</div>
+          </a>
+          <button class="copy-btn" onclick="copyText('YouTube', '@RUEnglishGrammar')">Copy</button>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon-badge" style="margin-bottom: 0;">✉️</div>
+          <a href="mailto:d.ramanarasimha.rao@gmail.com">
+            <div class="contact-label">EMAIL</div>
+            <div class="contact-val">d.ramanarasimha.rao@gmail.com</div>
+          </a>
+          <button class="copy-btn" onclick="copyText('Email', 'd.ramanarasimha.rao@gmail.com')">Copy</button>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon-badge" style="margin-bottom: 0;">💬</div>
+          <a href="https://wa.me/919959118123" target="_blank" rel="noopener">
+            <div class="contact-label">WHATSAPP</div>
+            <div class="contact-val">+91 9959118123</div>
+          </a>
+          <button class="copy-btn" onclick="copyText('WhatsApp', '+91 9959118123')">Copy</button>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon-badge" style="margin-bottom: 0;">📍</div>
+          <div>
+            <div class="contact-label">ADDRESS</div>
+            <div class="contact-val">Raman Universal English Hub, Vijayawada, Andhra Pradesh, India</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('Address', 'Raman Universal English Hub, Vijayawada, Andhra Pradesh, India')">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div style="color: var(--gold); font-size: 24px; margin-bottom: 10px;">✨</div>
+      <div style="color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 2px; margin-bottom: 8px;">
+        LEARN EASILY. TEACH EASILY. SAVE TIME.
+      </div>
+      <div style="color: var(--text-muted); font-size: 13px;">© Raman Universal English Hub · Vijayawada, Andhra Pradesh</div>
+    </footer>
+  </main>
+
+  <script src="assets/js/catalog.js"></script>
+</body>
+</html>

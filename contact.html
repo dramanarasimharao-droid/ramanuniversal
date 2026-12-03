@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; FAQ · Raman Universal</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  
+  <header class="top-header-bar">
+    <div class="top-bar-left">
+      <div class="top-bar-breadcrumb">CONTACT & FAQ</div>
+    </div>
+    <div class="top-bar-right">
+      <a href="shop.html" class="btn-pill" style="padding: 8px 18px; font-size: 13px;">🛍️ Browse Shop</a>
+    </div>
+  </header>
+
+  <main class="workarea">
+    <div class="eyebrow">SUPPORT</div>
+    <h1 class="page-headline" style="margin-bottom: 24px;">Questions about an order or a material? Write to us.</h1>
+
+    <div class="grid-2" style="align-items: start;">
+      <!-- Send a Message Form -> WhatsApp -->
+      <section class="card card-strong">
+        <h2 style="color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 16px;">Send a message</h2>
+        <form id="wa-contact-form">
+          <input type="text" id="c-name" class="form-control" placeholder="Your name" required />
+          <input type="email" id="c-email" class="form-control" placeholder="Email address used to buy" required />
+          <select id="c-topic" class="form-control">
+            <option value="I did not receive my files">I did not receive my files</option>
+            <option value="A question about a material">A question about a material</option>
+            <option value="School or bulk licence">School or bulk licence</option>
+            <option value="Refund request">Refund request</option>
+            <option value="Something else">Something else</option>
+          </select>
+          <textarea id="c-msg" class="form-control" rows="4" placeholder="Tell us how we can help" required></textarea>
+          <button type="submit" class="btn-pill" style="width: 100%; padding: 14px; font-size: 15.5px;">
+            💬 Send via WhatsApp
+          </button>
+        </form>
+      </section>
+
+      <!-- Common Questions -->
+      <section>
+        <div class="eyebrow" style="margin-bottom: 12px;">COMMON QUESTIONS</div>
+
+        <details class="faq-item" open>
+          <summary>I paid but did not get my files. What should I do?</summary>
+          <p>
+            First look in your spam or promotions folder. If nothing arrives within 24 hours, write to us with the email address you used and your Razorpay payment reference, and we will send the files again.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which payment methods can I use?</summary>
+          <p>
+            UPI, debit and credit cards, and net banking, all handled securely by Razorpay.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I use the files for my whole school?</summary>
+          <p>
+            A normal purchase is for one teacher or student. If several teachers or sections will use the files, please write to us about a school licence first.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I get a refund?</summary>
+          <p>
+            Digital files are not refundable after delivery, except for missing, duplicate-charged, or damaged files.
+          </p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <script src="assets/js/catalog.js"></script>
+</body>
+</html>
