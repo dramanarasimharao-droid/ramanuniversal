@@ -317,33 +317,42 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 14px 36px;
+  padding: 12px 28px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
   transition: background-color 0.25s ease;
 }
 
 .top-bar-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  min-width: 0;
 }
 
-.top-bar-breadcrumb {
-  color: var(--accent-text);
+.top-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.top-bar-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.top-bar-title {
+  color: var(--text-main);
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.top-bar-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  font-size: 19px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
 }
 
 .workarea {
@@ -1487,4 +1496,190 @@ html[data-theme="day"] {
 
 .contact-card-full {
   grid-column: 1 / -1;
+}
+
+
+/* ======================================================
+   VIBRANT COLORFUL PRODUCT & CATEGORY CARDS (v33)
+   ====================================================== */
+.feature-card-vibrant {
+  position: relative;
+  overflow: hidden;
+  border-width: 1.5px;
+  border-color: var(--card-accent-border, var(--border-strong));
+  background: linear-gradient(155deg, var(--card-accent-tint, rgba(255, 193, 7, 0.08)) 0%, var(--surface) 62%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.feature-card-vibrant::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--card-accent, var(--gold));
+}
+
+.feature-card-vibrant:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-accent, var(--gold));
+  box-shadow: 0 12px 30px var(--card-accent-glow, rgba(255, 193, 7, 0.2));
+}
+
+.feature-card-vibrant .icon-badge {
+  background: var(--card-accent-badge, var(--gold-soft));
+  border: 1px solid var(--card-accent-border, var(--gold-border));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.feature-card-vibrant .feature-title {
+  color: var(--text-main);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.feature-card-vibrant .feature-sub {
+  color: var(--text-body);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.feature-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 14px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--card-accent-text, var(--accent-text));
+}
+
+/* Vibrant Color Palettes for the 5 Core Categories */
+.accent-amber {
+  --card-accent: #FFB300;
+  --card-accent-text: #FFD54F;
+  --card-accent-tint: rgba(255, 179, 0, 0.14);
+  --card-accent-badge: rgba(255, 179, 0, 0.22);
+  --card-accent-border: rgba(255, 179, 0, 0.45);
+  --card-accent-glow: rgba(255, 179, 0, 0.22);
+}
+.accent-sky {
+  --card-accent: #38BDF8;
+  --card-accent-text: #7DD3FC;
+  --card-accent-tint: rgba(56, 189, 248, 0.14);
+  --card-accent-badge: rgba(56, 189, 248, 0.22);
+  --card-accent-border: rgba(56, 189, 248, 0.45);
+  --card-accent-glow: rgba(56, 189, 248, 0.22);
+}
+.accent-emerald {
+  --card-accent: #10B981;
+  --card-accent-text: #6EE7B7;
+  --card-accent-tint: rgba(16, 185, 129, 0.14);
+  --card-accent-badge: rgba(16, 185, 129, 0.22);
+  --card-accent-border: rgba(16, 185, 129, 0.45);
+  --card-accent-glow: rgba(16, 185, 129, 0.22);
+}
+.accent-violet {
+  --card-accent: #A78BFA;
+  --card-accent-text: #C4B5FD;
+  --card-accent-tint: rgba(167, 139, 250, 0.15);
+  --card-accent-badge: rgba(167, 139, 250, 0.24);
+  --card-accent-border: rgba(167, 139, 250, 0.45);
+  --card-accent-glow: rgba(167, 139, 250, 0.22);
+}
+.accent-coral {
+  --card-accent: #FB7185;
+  --card-accent-text: #FDA4AF;
+  --card-accent-tint: rgba(251, 113, 133, 0.14);
+  --card-accent-badge: rgba(251, 113, 133, 0.22);
+  --card-accent-border: rgba(251, 113, 133, 0.45);
+  --card-accent-glow: rgba(251, 113, 133, 0.22);
+}
+
+/* High-contrast Day Theme overrides for the 5 Vibrant Palettes */
+[data-theme="day"] .accent-amber {
+  --card-accent: #D97706;
+  --card-accent-text: #B45309;
+  --card-accent-tint: rgba(245, 158, 11, 0.12);
+  --card-accent-badge: rgba(245, 158, 11, 0.18);
+  --card-accent-border: rgba(217, 119, 6, 0.38);
+}
+[data-theme="day"] .accent-sky {
+  --card-accent: #0284C7;
+  --card-accent-text: #0369A1;
+  --card-accent-tint: rgba(14, 165, 233, 0.11);
+  --card-accent-badge: rgba(14, 165, 233, 0.17);
+  --card-accent-border: rgba(2, 132, 199, 0.36);
+}
+[data-theme="day"] .accent-emerald {
+  --card-accent: #059669;
+  --card-accent-text: #047857;
+  --card-accent-tint: rgba(16, 185, 129, 0.11);
+  --card-accent-badge: rgba(16, 185, 129, 0.17);
+  --card-accent-border: rgba(5, 150, 105, 0.36);
+}
+[data-theme="day"] .accent-violet {
+  --card-accent: #7C3AED;
+  --card-accent-text: #6D28D9;
+  --card-accent-tint: rgba(139, 92, 246, 0.11);
+  --card-accent-badge: rgba(139, 92, 246, 0.17);
+  --card-accent-border: rgba(124, 58, 237, 0.36);
+}
+[data-theme="day"] .accent-coral {
+  --card-accent: #E11D48;
+  --card-accent-text: #BE123C;
+  --card-accent-tint: rgba(244, 63, 94, 0.10);
+  --card-accent-badge: rgba(244, 63, 94, 0.16);
+  --card-accent-border: rgba(225, 29, 72, 0.35);
+}
+
+/* Richer, higher-contrast Individual Product Cards across Catalog & Grammar */
+.product-card {
+  background: linear-gradient(145deg, var(--surface-alt) 0%, var(--surface) 100%);
+  border: 1.5px solid var(--border-strong);
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.product-sub {
+  color: var(--text-body);
+}
+
+/* Share with Friends Banner & Button */
+.share-hub-banner {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(56, 189, 248, 0.10) 50%, var(--surface) 100%);
+  border: 1.5px solid rgba(16, 185, 129, 0.45);
+  border-radius: 22px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.share-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #22C55E;
+  color: #052E16;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.share-btn-wa:hover {
+  background: #16A34A;
+  color: #FFFFFF;
+  transform: translateY(-1px);
 }

@@ -2757,9 +2757,14 @@ function renderFreeSampleAndTrust() {
           </p>
         </div>
         <div>
-          <button class="btn-pill" onclick="openCheckout('Free Sample Lesson PPT', 0, '${PAYMENT_LINKS.freeSample}')">
-            ⬇ Get the free sample
-          </button>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button class="btn-pill" onclick="openCheckout('Free Sample Lesson PPT', 0, '${PAYMENT_LINKS.freeSample}')">
+              ⬇ Get the free sample
+            </button>
+            <button type="button" class="btn-outline-pill" onclick="shareRamanUniversal('whatsapp')">
+              💬 Share with Friends
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2834,6 +2839,27 @@ function copyText(label, value) {
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 2200);
   });
+}
+
+function shareRamanUniversal(mode = 'native') {
+  const shareUrl = 'https://www.ramanuniversal.com/';
+  const shareText = 'Check out Raman Universal English Hub by Raman Sir — ready-to-use Class VI–X Lesson PPTs, 25 Grammar Decks, Worksheets & Question Papers:';
+  if (typeof window.gtag === 'function' && GOOGLE_ANALYTICS_ID && GOOGLE_ANALYTICS_ID !== 'G-XXXXXXXXXX') {
+    window.gtag('event', 'share', { method: mode, content_type: 'website', item_id: shareUrl });
+  }
+  if (mode === 'whatsapp') {
+    window.open(`https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`, '_blank', 'noopener');
+    return;
+  }
+  if (navigator.share) {
+    navigator.share({
+      title: 'Raman Universal · English Learning Hub',
+      text: shareText,
+      url: shareUrl
+    }).catch(() => {});
+  } else {
+    copyText('Website link', shareUrl);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', initModalAndToast);
@@ -3577,6 +3603,17 @@ function renderSidebarNavigation() {
           </svg>
           <span>Policies</span>
         </a>
+
+        <a href="#share" class="sidebar-link" data-label="share whatsapp friends invite" onclick="event.preventDefault(); toggleSidebar(false); shareRamanUniversal('whatsapp');">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span>Share with Friends</span>
+        </a>
       </nav>
 
       <!-- APPEARANCE / DAY & NIGHT THEME SWITCHER -->
@@ -3665,7 +3702,844 @@ function filterSidebarMenu(query) {
 // ======================================================
 // INSTANT IN-MEMORY SPA VIEW ROUTER
 // ======================================================
-const RU_PAGE_VIEWS = {"index.html": {"title": "Raman Universal · English Learning Hub", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">RAMAN UNIVERSAL · ENGLISH LEARNING HUB</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"grammar.html\" class=\"btn-outline-pill\" style=\"padding: 8px 16px; font-size: 13px;\">📖 Grammar Topics</a><a href=\"shop.html\" class=\"btn-pill\" style=\"padding: 8px 18px; font-size: 13px;\">🛍️ All Materials (40% Off)</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <!-- Top Product Sample Slides Carousel (Above Welcome Banner) -->\n    <section class=\"sample-carousel-wrap\" id=\"sample-carousel\" aria-label=\"Product Sample Slides Showcase\">\n      <div class=\"sample-carousel-header\">\n        <div style=\"display: flex; align-items: center; gap: 10px;\">\n          <span class=\"sample-live-dot\"></span>\n          <span class=\"eyebrow\" style=\"margin-bottom: 0;\">SAMPLE SLIDES &amp; MATERIALS PREVIEW</span>\n        </div>\n        <div class=\"sample-counter\" id=\"sample-counter\">Slide 1 of 5</div>\n      </div>\n\n      <div class=\"sample-stage\" id=\"sample-stage\">\n        <!-- Rendered dynamically by initHomePage() -->\n      </div>\n\n      <div class=\"sample-controls\">\n        <div class=\"sample-dots\" id=\"sample-dots\"></div>\n        <div style=\"display: flex; align-items: center; gap: 10px;\">\n          <button type=\"button\" class=\"sample-nav-btn\" onclick=\"prevSampleSlide()\" aria-label=\"Previous Slide\">← Prev</button>\n          <button type=\"button\" class=\"sample-nav-btn\" onclick=\"nextSampleSlide()\" aria-label=\"Next Slide\">Next →</button>\n        </div>\n      </div>\n    </section>\n\n    <!-- Full-Width Welcome Banner (No duplicate profile card) -->\n    <section class=\"web-hero web-hero-single\">\n      <div>\n        <div style=\"display: flex; align-items: center; gap: 12px; margin-bottom: 12px;\">\n          <img src=\"assets/images/logo.png\" alt=\"R Logo\" style=\"width: 36px; height: 36px;\" />\n          <div class=\"web-hero-eyebrow\" style=\"margin-bottom: 0;\">WELCOME TO ENGLISH LEARNING HUB</div>\n        </div>\n        <h1 class=\"web-hero-title\">Learn easily. <span>Teach easily.</span> Save time.</h1>\n        <p class=\"web-hero-desc\" style=\"max-width: 820px;\">\n          Ready-made English learning and teaching materials for Class VI to X—animated lesson PPTs, 25 grammar chapters, printable worksheets, study guides, and exam-style question papers delivered straight to your email.\n        </p>\n        <div class=\"web-hero-actions\">\n          <a href=\"shop.html\" class=\"btn-pill\" style=\"padding: 13px 26px; font-size: 15px;\">🛍️ Explore All Materials</a>\n          <a href=\"catalog.html?type=ppts\" class=\"btn-outline-pill\" style=\"padding: 13px 24px; font-size: 15px;\">📽️ Browse Lesson PPTs</a>\n          <button type=\"button\" class=\"btn-outline-pill\" style=\"padding: 13px 22px; font-size: 15px;\" onclick=\"openCheckout('Free Sample Lesson PPT', 0, PAYMENT_LINKS.freeSample)\">⬇ Try Free Sample</button>\n          <a href=\"nouns.html\" class=\"btn-outline-pill\" style=\"padding: 13px 22px; font-size: 15px;\">🧠 Free Grammar Quizzes</a>\n        </div>\n      </div>\n    </section>\n\n    <!-- Rotating Quotation Banner -->\n    <section class=\"quote-card\" id=\"quote-card\" title=\"Click for next quote\">\n      <div class=\"quote-top-row\">\n        <div class=\"quote-mark\">“</div>\n        <div class=\"quote-text\" id=\"quote-text\">Learn easily. Teach easily. Save time.</div>\n      </div>\n      <div class=\"quote-bottom-row\">\n        <div class=\"quote-author\" id=\"quote-author\">— Raman Sir</div>\n        <div class=\"quote-dots\" id=\"quote-dots\"></div>\n      </div>\n    </section>\n\n    <!-- What You Will Find (5-Column Full Workarea Grid) -->\n    <section class=\"section-block\">\n      <div class=\"eyebrow\">WHAT YOU WILL FIND</div>\n      <h2 class=\"page-headline\" style=\"margin-bottom: 22px;\">Everything for English, Class VI to X</h2>\n\n      <div class=\"grid-5\">\n        <a href=\"grammar.html\" class=\"card card-hover\">\n          <div class=\"icon-badge\">📖</div>\n          <div class=\"feature-title\">Grammar Topics</div>\n          <div class=\"feature-sub\">Simple explanations, examples, practice and quizzes</div>\n        </a>\n\n        <a href=\"catalog.html?type=ppts\" class=\"card card-hover\">\n          <div class=\"icon-badge\">📽️</div>\n          <div class=\"feature-title\">Lesson PPTs &amp; Decks</div>\n          <div class=\"feature-sub\">Ready-to-use animated slides for the classroom</div>\n        </a>\n\n        <a href=\"catalog.html?type=worksheets\" class=\"card card-hover\">\n          <div class=\"icon-badge\">📝</div>\n          <div class=\"feature-title\">Worksheets</div>\n          <div class=\"feature-sub\">Printable practice sheets for every topic</div>\n        </a>\n\n        <a href=\"catalog.html?type=materials\" class=\"card card-hover\">\n          <div class=\"icon-badge\">📚</div>\n          <div class=\"feature-title\">Study Materials</div>\n          <div class=\"feature-sub\">Clear notes and guides for students and teachers</div>\n        </a>\n\n        <a href=\"catalog.html?type=papers\" class=\"card card-hover\">\n          <div class=\"icon-badge\">❓</div>\n          <div class=\"feature-title\">Question Papers</div>\n          <div class=\"feature-sub\">Exam-style practice papers and unit tests</div>\n        </a>\n      </div>\n    </section>\n\n    <!-- How I Teach (3-Column Full Workarea Grid) -->\n    <section class=\"section-block\">\n      <div class=\"eyebrow\">HOW I TEACH</div>\n      <h2 class=\"page-headline\" style=\"margin-bottom: 22px;\">Three things I hold on to in every lesson</h2>\n\n      <div class=\"grid-3\">\n        <div class=\"card\">\n          <div class=\"principle-title\">Real knowledge, not only marks</div>\n          <div class=\"principle-body\">\n            Marks matter, but I want my students to really understand English grammar and carry it into life. When the grammar is clear, the marks follow.\n          </div>\n        </div>\n\n        <div class=\"card\">\n          <div class=\"principle-title\">Simple first</div>\n          <div class=\"principle-body\">\n            Every rule starts with a plain explanation and an everyday example. Hard terms come only after the idea is clear.\n          </div>\n        </div>\n\n        <div class=\"card\">\n          <div class=\"principle-title\">Respect the teacher’s time</div>\n          <div class=\"principle-body\">\n            I know how many hours teachers spend making slides and worksheets. These materials are ready to use, so that time goes back to teaching.\n          </div>\n        </div>\n      </div>\n    </section>\n\n    <!-- Contact (2x2 Grid across Full Workarea) -->\n    <section class=\"section-block\">\n      <div class=\"eyebrow\">CONTACT</div>\n      <h2 class=\"page-headline\" style=\"margin-bottom: 22px;\">Get in touch</h2>\n\n      <div class=\"grid-2\">\n        <div class=\"contact-card\">\n          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">▶️</div>\n          <a href=\"https://www.youtube.com/@RUEnglishGrammar\" target=\"_blank\" rel=\"noopener\">\n            <div class=\"contact-label\">YOUTUBE</div>\n            <div class=\"contact-val\">@RUEnglishGrammar</div>\n          </a>\n          <button class=\"copy-btn\" onclick=\"copyText('YouTube', '@RUEnglishGrammar')\">Copy</button>\n        </div>\n\n        <div class=\"contact-card\">\n          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">✉️</div>\n          <a href=\"mailto:d.ramanarasimha.rao@gmail.com\">\n            <div class=\"contact-label\">EMAIL</div>\n            <div class=\"contact-val\">d.ramanarasimha.rao@gmail.com</div>\n          </a>\n          <button class=\"copy-btn\" onclick=\"copyText('Email', 'd.ramanarasimha.rao@gmail.com')\">Copy</button>\n        </div>\n\n        <div class=\"contact-card\">\n          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">💬</div>\n          <a href=\"https://wa.me/919959118123\" target=\"_blank\" rel=\"noopener\">\n            <div class=\"contact-label\">WHATSAPP</div>\n            <div class=\"contact-val\">+91 9959118123</div>\n          </a>\n          <button class=\"copy-btn\" onclick=\"copyText('WhatsApp', '+91 9959118123')\">Copy</button>\n        </div>\n\n        <div class=\"contact-card\">\n          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">📍</div>\n          <div>\n            <div class=\"contact-label\">ADDRESS</div>\n            <div class=\"contact-val\">Raman Universal English Hub, Vijayawada, Andhra Pradesh, India</div>\n          </div>\n          <button class=\"copy-btn\" onclick=\"copyText('Address', 'Raman Universal English Hub, Vijayawada, Andhra Pradesh, India')\">Copy</button>\n        </div>\n      </div>\n    </section>\n\n    <!-- Footer -->\n    <footer class=\"site-footer\">\n      <div style=\"color: var(--gold); font-size: 24px; margin-bottom: 10px;\">✨</div>\n      <div style=\"color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 2px; margin-bottom: 8px;\">\n        LEARN EASILY. TEACH EASILY. SAVE TIME.\n      </div>\n      <div style=\"color: var(--text-muted); font-size: 13px;\">© Raman Universal English Hub · Vijayawada, Andhra Pradesh</div>\n    </footer>\n  </main>"}, "dashboard.html": {"title": "Hub Dashboard · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">HUB DASHBOARD</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"policies.html\" class=\"btn-outline-pill\" style=\"padding: 8px 16px; font-size: 13px;\">🛡️ Policies</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <section class=\"card card-strong\" style=\"background: var(--hero-grad); padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 32px;\">\n      <div style=\"max-width: 720px;\">\n        <div class=\"eyebrow\">ENGLISH HUB STORE</div>\n        <h1 style=\"color: var(--text-main); font-size: 30px; font-weight: 600; margin-bottom: 8px;\">Class VI to X Digital Materials &amp; Grammar Hub</h1>\n        <p style=\"color: var(--text-body); font-size: 15.5px;\">\n          Lesson PPTs, 25 Grammar Decks, Printable Worksheets &amp; Question Papers delivered straight to your email right after checkout.\n        </p>\n      </div>\n      <a href=\"shop.html\" class=\"btn-pill\" style=\"padding: 14px 26px; font-size: 15px;\">\n        🏷️ Shop Class Mega Packs (40% Off)\n      </a>\n    </section>\n\n    <div class=\"eyebrow\">QUICK ACCESS</div>\n    <h2 class=\"page-headline\" style=\"font-size: 25px; margin-bottom: 20px;\">Explore Store &amp; Hub</h2>\n\n    <div class=\"grid-4\">\n      <a href=\"shop.html\" class=\"dash-card\">\n        <span class=\"dash-badge\">40% OFF</span>\n        <div class=\"dash-icon\">🛍️</div>\n        <div class=\"dash-title\">All Materials</div>\n        <div class=\"dash-sub\">Mega Packs · 40% off</div>\n      </a>\n\n      <a href=\"catalog.html?type=ppts\" class=\"dash-card\">\n        <div class=\"dash-icon\">📽️</div>\n        <div class=\"dash-title\">Lesson PPTs</div>\n        <div class=\"dash-sub\">Class VI to X slides</div>\n      </a>\n\n      <a href=\"grammar.html\" class=\"dash-card\">\n        <div class=\"dash-icon\">📖</div>\n        <div class=\"dash-title\">Grammar Topics</div>\n        <div class=\"dash-sub\">25 chapters · PPT + PDF</div>\n      </a>\n\n      <a href=\"catalog.html?type=worksheets\" class=\"dash-card\">\n        <div class=\"dash-icon\">📝</div>\n        <div class=\"dash-title\">Worksheets</div>\n        <div class=\"dash-sub\">Practice sheets</div>\n      </a>\n\n      <a href=\"catalog.html?type=materials\" class=\"dash-card\">\n        <div class=\"dash-icon\">📚</div>\n        <div class=\"dash-title\">Study Materials</div>\n        <div class=\"dash-sub\">Notes &amp; guides</div>\n      </a>\n\n      <a href=\"catalog.html?type=papers\" class=\"dash-card\">\n        <div class=\"dash-icon\">❓</div>\n        <div class=\"dash-title\">Question Papers</div>\n        <div class=\"dash-sub\">Exam practice</div>\n      </a>\n\n      <a href=\"about.html\" class=\"dash-card\">\n        <div class=\"dash-icon\">👤</div>\n        <div class=\"dash-title\">About Raman Sir</div>\n        <div class=\"dash-sub\">Know your teacher</div>\n      </a>\n\n      <a href=\"contact.html\" class=\"dash-card\">\n        <div class=\"dash-icon\">🎧</div>\n        <div class=\"dash-title\">Contact &amp; FAQ</div>\n        <div class=\"dash-sub\">Support &amp; Policies</div>\n      </a>\n    </div>\n  </main>"}, "shop.html": {"title": "All Materials · Shop · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">THE SHOP · ALL MATERIALS</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"policies.html\" class=\"btn-outline-pill\" style=\"padding: 8px 16px; font-size: 13px;\">🛡️ Policies</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <div class=\"eyebrow\">THE SHOP</div>\n    <h1 class=\"page-headline\">Everything for the English classroom, in one place.</h1>\n    <p class=\"page-subheadline\">\n      Choose what you need, then pick your class. Files arrive in your email right after payment.\n    </p>\n\n    <!-- 5 Category Cards in Full-Width Grid -->\n    <div class=\"grid-3\" style=\"margin-bottom: 32px;\">\n      <a href=\"catalog.html?type=ppts\" class=\"card card-hover\" style=\"display: flex; flex-direction: column; justify-content: space-between;\">\n        <div>\n          <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;\">\n            <span class=\"bundle-badge\" style=\"margin: 0;\">AVAILABLE NOW</span>\n            <span style=\"font-size: 24px;\">📽️</span>\n          </div>\n          <div style=\"color: var(--text-main); font-size: 21px; font-weight: 600; margin-bottom: 8px;\">Lesson PPTs</div>\n          <div style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 14px;\">\n            Animated, ready-to-teach slides, lesson by lesson, for Class VI to X.\n          </div>\n        </div>\n        <div style=\"color: var(--gold); font-weight: 700; font-size: 14.5px;\">Browse lesson PPTs →</div>\n      </a>\n\n      <a href=\"grammar.html\" class=\"card card-hover\" style=\"display: flex; flex-direction: column; justify-content: space-between;\">\n        <div>\n          <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;\">\n            <span class=\"bundle-badge\" style=\"margin: 0;\">AVAILABLE NOW</span>\n            <span style=\"font-size: 24px;\">📖</span>\n          </div>\n          <div style=\"color: var(--text-main); font-size: 21px; font-weight: 600; margin-bottom: 8px;\">Grammar Topics</div>\n          <div style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 14px;\">\n            25 topics, one for every chapter: sentences, tenses, articles, clauses and more. Each topic has a PPT and a PDF.\n          </div>\n        </div>\n        <div style=\"color: var(--gold); font-weight: 700; font-size: 14.5px;\">Browse grammar topics →</div>\n      </a>\n\n      <a href=\"catalog.html?type=worksheets\" class=\"card card-hover\" style=\"display: flex; flex-direction: column; justify-content: space-between;\">\n        <div>\n          <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;\">\n            <span class=\"bundle-badge\" style=\"margin: 0;\">AVAILABLE NOW</span>\n            <span style=\"font-size: 24px;\">📝</span>\n          </div>\n          <div style=\"color: var(--text-main); font-size: 21px; font-weight: 600; margin-bottom: 8px;\">Worksheets</div>\n          <div style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 14px;\">\n            Printable practice sheets for class work and home tasks, topic by topic.\n          </div>\n        </div>\n        <div style=\"color: var(--gold); font-weight: 700; font-size: 14.5px;\">Browse worksheets →</div>\n      </a>\n\n      <a href=\"catalog.html?type=materials\" class=\"card card-hover\" style=\"display: flex; flex-direction: column; justify-content: space-between;\">\n        <div>\n          <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;\">\n            <span class=\"bundle-badge\" style=\"margin: 0;\">AVAILABLE NOW</span>\n            <span style=\"font-size: 24px;\">📚</span>\n          </div>\n          <div style=\"color: var(--text-main); font-size: 21px; font-weight: 600; margin-bottom: 8px;\">Study Materials</div>\n          <div style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 14px;\">\n            Notes, question banks and revision material for each class.\n          </div>\n        </div>\n        <div style=\"color: var(--gold); font-weight: 700; font-size: 14.5px;\">Browse study materials →</div>\n      </a>\n\n      <a href=\"catalog.html?type=papers\" class=\"card card-hover\" style=\"display: flex; flex-direction: column; justify-content: space-between;\">\n        <div>\n          <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;\">\n            <span class=\"bundle-badge\" style=\"margin: 0;\">AVAILABLE NOW</span>\n            <span style=\"font-size: 24px;\">❓</span>\n          </div>\n          <div style=\"color: var(--text-main); font-size: 21px; font-weight: 600; margin-bottom: 8px;\">Question Papers</div>\n          <div style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 14px;\">\n            Exam-style question papers and unit tests for regular practice.\n          </div>\n        </div>\n        <div style=\"color: var(--gold); font-weight: 700; font-size: 14.5px;\">Browse question papers →</div>\n      </a>\n\n      <!-- Mission March SSC-2027 Card inside Grid -->\n      <div class=\"card card-strong\" style=\"display: flex; flex-direction: column; justify-content: space-between; background: var(--hero-grad);\">\n        <div>\n          <div class=\"eyebrow\">MISSION MARCH SSC-2027</div>\n          <div style=\"color: var(--text-main); font-size: 20px; font-weight: 600; margin-bottom: 8px;\">Public exam prep for AP SSC Class X</div>\n          <div style=\"color: var(--text-body); font-size: 14px; margin-bottom: 14px;\">\n            Focused English preparation for the public exam, with grammar, worksheets and practice papers step by step.\n          </div>\n        </div>\n        <div>\n          <a href=\"catalog.html?type=ppts&class=4\" class=\"btn-pill\" style=\"padding: 9px 18px; font-size: 13.5px;\">Explore Class X →</a>\n        </div>\n      </div>\n    </div>\n\n    <!-- Find Your Class Quick Bar -->\n    <div class=\"card\" style=\"display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 36px;\">\n      <div>\n        <div class=\"eyebrow\" style=\"margin-bottom: 2px;\">FIND YOUR CLASS</div>\n        <div style=\"color: var(--text-body); font-size: 14.5px;\">Jump directly to lesson PPTs and packs for your class</div>\n      </div>\n      <div class=\"pill-bar\" style=\"margin-bottom: 0;\">\n        <a href=\"catalog.html?type=ppts&class=0\" class=\"btn-outline-pill\">Class VI</a>\n        <a href=\"catalog.html?type=ppts&class=1\" class=\"btn-outline-pill\">Class VII</a>\n        <a href=\"catalog.html?type=ppts&class=2\" class=\"btn-outline-pill\">Class VIII</a>\n        <a href=\"catalog.html?type=ppts&class=3\" class=\"btn-outline-pill\">Class IX</a>\n        <a href=\"catalog.html?type=ppts&class=4\" class=\"btn-outline-pill\">Class X</a>\n      </div>\n    </div>\n\n    <!-- All 5 Class Mega Packs in 2-Column Grid -->\n    <div class=\"eyebrow\">CLASS MEGA PACKS</div>\n    <h2 class=\"page-headline\" style=\"font-size: 26px;\">Everything for your class, 40% off</h2>\n    <p class=\"page-subheadline\">\n      Lesson PPTs, worksheets, study materials and question papers for one class in a single pack. One payment, all files by email.\n    </p>\n\n    <div id=\"mega-packs-container\" class=\"grid-2\"></div>\n    <div id=\"trust-container\"></div>\n  </main>"}, "catalog.html": {"title": "Class Catalog · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">CLASS CATALOG</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"shop.html\" class=\"btn-pill\" style=\"padding: 8px 18px; font-size: 13px;\">🛍️ Browse Shop</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <div class=\"eyebrow\" id=\"cat-eyebrow\">LESSON PPTS</div>\n    <h1 class=\"page-headline\" id=\"cat-headline\">Class-wise lesson PPTs. Buy one lesson or the full unit.</h1>\n    <p class=\"page-subheadline\" id=\"cat-subheadline\">\n      Class VI to VIII: ₹49 per lesson, or ₹99 for a 3-lesson unit. Class IX and X: ₹59 per lesson, with 30% off on every pack.\n    </p>\n\n    <!-- Class VI to X Selector Pills -->\n    <div class=\"pill-bar\" id=\"class-pills\"></div>\n\n    <!-- Selected Class Content -->\n    <div id=\"class-content\"></div>\n\n    <!-- Trust & Free Sample -->\n    <div id=\"trust-container\"></div>\n  </main>"}, "grammar.html": {"title": "Grammar Topics (25) · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">GRAMMAR TOPICS (25)</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"nouns.html\" class=\"btn-outline-pill\" style=\"padding: 8px 16px; font-size: 13px;\">Nouns Lesson</a><a href=\"pronouns.html\" class=\"btn-outline-pill\" style=\"padding: 8px 16px; font-size: 13px;\">Pronouns Lesson</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <div class=\"eyebrow\">GRAMMAR TOPICS</div>\n    <h1 class=\"page-headline\">Grammar, topic by topic.</h1>\n    <p class=\"page-subheadline\">\n      25 topics, one for every chapter of the grammar course. Each topic comes as a PPT and a PDF (₹59 each), or save 40% with the Complete Pack. Files arrive in your email right after payment.\n    </p>\n\n    <div id=\"complete-pack-box\"></div>\n\n    <!-- Search & Interactive Practice Bar -->\n    <div class=\"grid-2\" style=\"align-items: center; margin-bottom: 10px;\">\n      <input type=\"text\" id=\"grammar-search\" class=\"search-input\" style=\"margin-bottom: 0;\" placeholder=\"🔍 Search 25 grammar topics (e.g. Tenses, Passive, Modals)...\" />\n\n      <div class=\"card\" style=\"display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 11px 18px; margin-bottom: 0;\">\n        <div style=\"display: flex; align-items: center; gap: 10px;\">\n          <span style=\"font-size: 20px;\">🧠</span>\n          <strong style=\"color: var(--text-main); font-size: 14px;\">Free Interactive Lessons &amp; Quizzes</strong>\n        </div>\n        <div style=\"display: flex; gap: 8px;\">\n          <a href=\"nouns.html\" class=\"btn-outline-pill\" style=\"padding: 6px 14px; font-size: 13px; color: var(--gold);\">Nouns</a>\n          <a href=\"pronouns.html\" class=\"btn-outline-pill\" style=\"padding: 6px 14px; font-size: 13px; color: var(--gold);\">Pronouns</a>\n        </div>\n      </div>\n    </div>\n\n    <!-- 25 Topics 2-Column Grid -->\n    <div id=\"topics-list\" class=\"grid-2\" style=\"margin-top: 18px;\"></div>\n\n    <div id=\"trust-container\"></div>\n  </main>"}, "nouns.html": {"title": "Nouns · Grammar Lesson · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">GRAMMAR · NOUNS</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"nouns-quiz.html\" class=\"btn-pill\" style=\"padding: 8px 18px; font-size: 13px;\">📝 Take Nouns Quiz</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <div class=\"eyebrow\">FREE INTERACTIVE LESSON</div>\n    <h1 class=\"page-headline\">Nouns</h1>\n    <p class=\"page-subheadline\">Learn the definition, everyday examples, and the five main types of nouns, then test your understanding.</p>\n\n    <div class=\"grid-2\">\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Definition</h2>\n        <p style=\"color: var(--text-main); font-size: 17.5px; line-height: 1.6;\">\n          A noun is the name of a person, place, animal, thing, or idea.\n        </p>\n      </div>\n\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Examples</h2>\n        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.75;\">\n          <strong>Person:</strong> Raman Sir &nbsp;·&nbsp; <strong>Place:</strong> Vijayawada<br />\n          <strong>Animal:</strong> Tiger &nbsp;·&nbsp; <strong>Thing:</strong> Book &nbsp;·&nbsp; <strong>Idea:</strong> Honesty\n        </p>\n      </div>\n\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Types of Nouns</h2>\n        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.75;\">\n          1. Proper Noun<br />\n          2. Common Noun<br />\n          3. Collective Noun<br />\n          4. Material Noun<br />\n          5. Abstract Noun\n        </p>\n      </div>\n\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Practice</h2>\n        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.75;\">\n          Identify the nouns:<br /><br />\n          1. Raman Sir teaches English.<br />\n          2. The tiger lives in the forest.<br />\n          3. Honesty is the best policy.\n        </p>\n      </div>\n    </div>\n\n    <div style=\"margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap;\">\n      <a href=\"nouns-quiz.html\" class=\"btn-pill\" style=\"padding: 14px 28px; font-size: 15.5px;\">📝 Take Nouns Quiz →</a>\n      <a href=\"grammar.html\" class=\"btn-outline-pill\">← Back to Grammar Topics</a>\n    </div>\n  </main>"}, "nouns-quiz.html": {"title": "Nouns Quiz · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">NOUNS QUIZ</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"nouns.html\" class=\"btn-outline-pill\" style=\"padding: 8px 16px; font-size: 13px;\">← Back to Lesson</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <div class=\"eyebrow\">INTERACTIVE TEST</div>\n    <h1 class=\"page-headline\" style=\"margin-bottom: 24px;\">Nouns Quiz</h1>\n    <div id=\"quiz-container\" class=\"grid-2\"></div>\n    <div id=\"quiz-actions\" style=\"margin-top: 24px;\"></div>\n  </main>"}, "pronouns.html": {"title": "Pronouns · Grammar Lesson · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">GRAMMAR · PRONOUNS</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"pronouns-quiz.html\" class=\"btn-pill\" style=\"padding: 8px 18px; font-size: 13px;\">📝 Take Pronouns Quiz</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <div class=\"eyebrow\">FREE INTERACTIVE LESSON</div>\n    <h1 class=\"page-headline\">Pronouns</h1>\n    <p class=\"page-subheadline\">Learn how pronouns replace nouns, explore their six categories, and practice identifying them.</p>\n\n    <div class=\"grid-2\">\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Definition</h2>\n        <p style=\"color: var(--text-main); font-size: 17.5px; line-height: 1.6;\">\n          A pronoun is a word used in place of a noun.\n        </p>\n      </div>\n\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Examples</h2>\n        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.65;\">\n          Raman Sir is a teacher.<br />\n          <strong>He</strong> teaches English.<br /><br />\n          The word 'He' is a pronoun.\n        </p>\n      </div>\n\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Types of Pronouns</h2>\n        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.7;\">\n          1. Personal Pronouns<br />\n          2. Demonstrative Pronouns<br />\n          3. Interrogative Pronouns<br />\n          4. Relative Pronouns<br />\n          5. Reflexive Pronouns<br />\n          6. Possessive Pronouns\n        </p>\n      </div>\n\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Practice</h2>\n        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.7;\">\n          Identify the pronouns:<br /><br />\n          1. He is reading a book.<br />\n          2. They are playing cricket.<br />\n          3. She teaches English.\n        </p>\n      </div>\n    </div>\n\n    <div style=\"margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap;\">\n      <a href=\"pronouns-quiz.html\" class=\"btn-pill\" style=\"padding: 14px 28px; font-size: 15.5px;\">📝 Take Pronouns Quiz →</a>\n      <a href=\"grammar.html\" class=\"btn-outline-pill\">← Back to Grammar Topics</a>\n    </div>\n  </main>"}, "pronouns-quiz.html": {"title": "Pronouns Quiz · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">PRONOUNS QUIZ</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"pronouns.html\" class=\"btn-outline-pill\" style=\"padding: 8px 16px; font-size: 13px;\">← Back to Lesson</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <div class=\"eyebrow\">INTERACTIVE TEST</div>\n    <h1 class=\"page-headline\" style=\"margin-bottom: 24px;\">Pronouns Quiz</h1>\n    <div id=\"quiz-container\" class=\"grid-2\"></div>\n    <div id=\"quiz-actions\" style=\"margin-top: 24px;\"></div>\n  </main>"}, "about.html": {"title": "About Raman Sir · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">ABOUT THE EDUCATOR</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"shop.html\" class=\"btn-pill\" style=\"padding: 8px 18px; font-size: 13px;\">🛍️ Browse Shop</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <!-- Wide Educator Profile Banner -->\n    <section class=\"web-hero\" style=\"margin-bottom: 36px;\">\n      <div>\n        <div class=\"web-hero-eyebrow\">ABOUT THE EDUCATOR</div>\n        <h1 class=\"web-hero-title\">Inspiring Minds.<br /><span>Empowering Learners.</span></h1>\n        <p class=\"web-hero-desc\" style=\"margin-bottom: 14px;\">\n          Welcome to Raman Universal English Hub. My mission is to help students learn English easily and confidently.\n        </p>\n        <p class=\"web-hero-desc\" style=\"margin-bottom: 0;\">\n          Through worksheets, lesson PPTs, grammar notes, study materials, question papers, YouTube lessons, and mobile applications, I aim to support learners across India. Raman Universal was created with the vision of making English learning simple, effective, and enjoyable.\n        </p>\n      </div>\n\n      <div class=\"web-hero-profile\">\n        <div class=\"avatar-ring\">\n          <div class=\"avatar-inner\">\n            <img src=\"assets/images/raman_sir.png\" alt=\"Raman Sir\" onerror=\"this.style.display='none'; this.parentElement.innerHTML='👤';\" />\n          </div>\n        </div>\n        <h2 class=\"hero-name\">Raman Sir</h2>\n        <div class=\"role-pill\">RESOURCE PERSON IN ENGLISH</div>\n        <div class=\"hero-location\">📍 Vijayawada, Andhra Pradesh</div>\n      </div>\n    </section>\n\n    <!-- How I Teach (3-Column Grid) -->\n    <section class=\"section-block\">\n      <div class=\"eyebrow\">HOW I TEACH</div>\n      <h2 class=\"page-headline\" style=\"font-size: 26px; margin-bottom: 20px;\">Three things I hold on to in every lesson</h2>\n\n      <div class=\"grid-3\">\n        <div class=\"card\">\n          <div class=\"principle-title\">Real knowledge, not only marks</div>\n          <div class=\"principle-body\">\n            Marks matter, but I want my students to really understand English grammar and carry it into life. When the grammar is clear, the marks follow.\n          </div>\n        </div>\n\n        <div class=\"card\">\n          <div class=\"principle-title\">Simple first</div>\n          <div class=\"principle-body\">\n            Every rule starts with a plain explanation and an everyday example. Hard terms come only after the idea is clear.\n          </div>\n        </div>\n\n        <div class=\"card\">\n          <div class=\"principle-title\">Respect the teacher’s time</div>\n          <div class=\"principle-body\">\n            I know how many hours teachers spend making slides and worksheets. These materials are ready to use, so that time goes back to teaching.\n          </div>\n        </div>\n      </div>\n    </section>\n\n    <!-- Connect with Raman Universal (2 x 2 + 1 Grid) -->\n    <section class=\"section-block\">\n      <div class=\"eyebrow\" style=\"margin-bottom: 16px;\">CONNECT WITH RAMAN UNIVERSAL</div>\n      <div class=\"grid-2\">\n        <div class=\"contact-card\">\n          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">🌐</div>\n          <div>\n            <div class=\"contact-label\">OFFICIAL WEBSITE</div>\n            <div class=\"contact-val\">www.ramanuniversal.com</div>\n          </div>\n          <button class=\"copy-btn\" onclick=\"copyText('Official Website', 'www.ramanuniversal.com')\">Copy</button>\n        </div>\n\n        <div class=\"contact-card\">\n          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">▶️</div>\n          <div>\n            <div class=\"contact-label\">YOUTUBE CHANNEL</div>\n            <div class=\"contact-val\">@RUEnglishGrammar</div>\n          </div>\n          <button class=\"copy-btn\" onclick=\"copyText('YouTube Channel', '@RUEnglishGrammar')\">Copy</button>\n        </div>\n\n        <div class=\"contact-card\">\n          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">✉️</div>\n          <div>\n            <div class=\"contact-label\">EMAIL</div>\n            <div class=\"contact-val\">d.ramanarasimha.rao@gmail.com</div>\n          </div>\n          <button class=\"copy-btn\" onclick=\"copyText('Email', 'd.ramanarasimha.rao@gmail.com')\">Copy</button>\n        </div>\n\n        <div class=\"contact-card\">\n          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">💬</div>\n          <div>\n            <div class=\"contact-label\">WHATSAPP</div>\n            <div class=\"contact-val\">+91 9959118123</div>\n          </div>\n          <button class=\"copy-btn\" onclick=\"copyText('WhatsApp', '+91 9959118123')\">Copy</button>\n        </div>\n\n        <div class=\"contact-card contact-card-full\">\n          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">📍</div>\n          <div>\n            <div class=\"contact-label\">ADDRESS</div>\n            <div class=\"contact-val\">Raman Universal English Hub, Vijayawada, Andhra Pradesh, India</div>\n          </div>\n          <button class=\"copy-btn\" onclick=\"copyText('Address', 'Raman Universal English Hub, Vijayawada, Andhra Pradesh, India')\">Copy</button>\n        </div>\n      </div>\n    </section>\n\n    <!-- Motivational Banner -->\n    <footer class=\"site-footer\" style=\"background: var(--footer-grad); border-radius: 22px; padding: 36px 24px;\">\n      <div style=\"color: var(--gold); font-size: 28px; margin-bottom: 12px;\">✨</div>\n      <div style=\"color: var(--text-main); font-size: 24px; font-weight: 600; letter-spacing: 2.5px;\">\n        LEARN EASILY. <span style=\"color: var(--gold);\">TEACH EASILY.</span> SAVE TIME.\n      </div>\n      <hr style=\"width: 120px; border: none; border-top: 1px solid var(--gold); margin: 18px auto 14px;\" />\n      <div style=\"color: var(--text-muted); font-size: 12.5px; letter-spacing: 2px;\">RAMAN UNIVERSAL ENGLISH HUB</div>\n    </footer>\n  </main>"}, "contact.html": {"title": "Contact &amp; FAQ · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">CONTACT & FAQ</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"shop.html\" class=\"btn-pill\" style=\"padding: 8px 18px; font-size: 13px;\">🛍️ Browse Shop</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <div class=\"eyebrow\">SUPPORT</div>\n    <h1 class=\"page-headline\" style=\"margin-bottom: 24px;\">Questions about an order or a material? Write to us.</h1>\n\n    <div class=\"grid-2\" style=\"align-items: start;\">\n      <!-- Send a Message Form -> WhatsApp -->\n      <section class=\"card card-strong\">\n        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 16px;\">Send a message</h2>\n        <form id=\"wa-contact-form\">\n          <input type=\"text\" id=\"c-name\" class=\"form-control\" placeholder=\"Your name\" required />\n          <input type=\"email\" id=\"c-email\" class=\"form-control\" placeholder=\"Email address used to buy\" required />\n          <select id=\"c-topic\" class=\"form-control\">\n            <option value=\"I did not receive my files\">I did not receive my files</option>\n            <option value=\"A question about a material\">A question about a material</option>\n            <option value=\"School or bulk licence\">School or bulk licence</option>\n            <option value=\"Refund request\">Refund request</option>\n            <option value=\"Something else\">Something else</option>\n          </select>\n          <textarea id=\"c-msg\" class=\"form-control\" rows=\"4\" placeholder=\"Tell us how we can help\" required></textarea>\n          <button type=\"submit\" class=\"btn-pill\" style=\"width: 100%; padding: 14px; font-size: 15.5px;\">\n            💬 Send via WhatsApp\n          </button>\n        </form>\n      </section>\n\n      <!-- Common Questions -->\n      <section>\n        <div class=\"eyebrow\" style=\"margin-bottom: 12px;\">COMMON QUESTIONS</div>\n\n        <details class=\"faq-item\" open>\n          <summary>I paid but did not get my files. What should I do?</summary>\n          <p>\n            First look in your spam or promotions folder. If nothing arrives within 24 hours, write to us with the email address you used and your Razorpay payment reference, and we will send the files again.\n          </p>\n        </details>\n\n        <details class=\"faq-item\">\n          <summary>Which payment methods can I use?</summary>\n          <p>\n            UPI, debit and credit cards, and net banking, all handled securely by Razorpay.\n          </p>\n        </details>\n\n        <details class=\"faq-item\">\n          <summary>Can I use the files for my whole school?</summary>\n          <p>\n            A normal purchase is for one teacher or student. If several teachers or sections will use the files, please write to us about a school licence first.\n          </p>\n        </details>\n\n        <details class=\"faq-item\">\n          <summary>Can I get a refund?</summary>\n          <p>\n            Digital files are not refundable after delivery, except for missing, duplicate-charged, or damaged files.\n          </p>\n        </details>\n      </section>\n    </div>\n  </main>"}, "policies.html": {"title": "Policies · Raman Universal", "header": "<header class=\"top-header-bar\">\n    <div class=\"top-bar-left\">\n      <div class=\"top-bar-breadcrumb\">POLICIES & LICENCE</div>\n    </div>\n    <div class=\"top-bar-right\">\n      <a href=\"shop.html\" class=\"btn-pill\" style=\"padding: 8px 18px; font-size: 13px;\">🛍️ Browse Shop</a>\n    </div>\n  </header>", "main": "<main class=\"workarea\">\n    <div class=\"eyebrow\">LEGAL &amp; USAGE</div>\n    <h1 class=\"page-headline\">Clear rules, so everyone knows where they stand</h1>\n    <div style=\"color: var(--text-muted); font-size: 14px; margin-bottom: 24px;\">Last updated: 13 November 2026</div>\n\n    <div class=\"grid-2\">\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 20px; font-weight: 600; margin-bottom: 12px;\">1. Terms and Conditions</h2>\n        <ul style=\"padding-left: 18px; color: var(--text-body); font-size: 14.5px; line-height: 1.7;\">\n          <li>Raman Universal (ramanuniversal.com) is run by Raman Universal English Hub in Andhra Pradesh, India.</li>\n          <li>All prices are in Indian Rupees (INR). Buyers under 18 should purchase with a parent or guardian.</li>\n          <li>Payments are processed securely by Razorpay. We never see or store your card, UPI, or bank details.</li>\n          <li>Digital files are emailed immediately after successful payment to the email entered at checkout.</li>\n          <li>Governed by the laws of India; disputes fall under courts at Vijayawada, Andhra Pradesh.</li>\n        </ul>\n      </div>\n\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 20px; font-weight: 600; margin-bottom: 12px;\">2. Privacy Policy</h2>\n        <ul style=\"padding-left: 18px; color: var(--text-body); font-size: 14.5px; line-height: 1.7;\">\n          <li>We collect your name, email address, and phone number (if provided) solely to deliver your files, confirm payment, and handle support.</li>\n          <li>We never sell or rent your personal details.</li>\n          <li>You may request access, correction, or deletion of your personal details at d.ramanarasimha.rao@gmail.com under the Digital Personal Data Protection Act, 2023.</li>\n        </ul>\n      </div>\n\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 20px; font-weight: 600; margin-bottom: 12px;\">3. Refund and Cancellation</h2>\n        <ul style=\"padding-left: 18px; color: var(--text-body); font-size: 14.5px; line-height: 1.7;\">\n          <li>Digital files are delivered immediately after payment, so orders cannot be cancelled or refunded after delivery.</li>\n          <li>Write to us within 7 days of payment if: (1) you did not receive files within 24 hours, (2) you were charged twice, or (3) a file is damaged or incorrect.</li>\n          <li>Approved refunds return to your original payment method within 5–7 working days.</li>\n        </ul>\n      </div>\n\n      <div class=\"card\">\n        <h2 style=\"color: var(--gold); font-size: 20px; font-weight: 600; margin-bottom: 12px;\">4. Licence and Usage</h2>\n        <p style=\"color: var(--text-main); font-weight: 700; margin-bottom: 6px;\">YOU MAY:</p>\n        <ul style=\"list-style: none; color: var(--text-body); font-size: 14.5px; line-height: 1.7; margin-bottom: 14px;\">\n          <li>✓ Study from the files yourself.</li>\n          <li>✓ Show the PPTs in your own classes.</li>\n          <li>✓ Print worksheets and question papers for your own students.</li>\n        </ul>\n        <p style=\"color: var(--text-main); font-weight: 700; margin-bottom: 6px;\">YOU MAY NOT:</p>\n        <ul style=\"list-style: none; color: var(--text-body); font-size: 14.5px; line-height: 1.7;\">\n          <li>✕ Sell, rent, or share files on WhatsApp/Telegram groups, websites, or shared drives.</li>\n          <li>✕ Remove the Raman Universal name/logo or use files in paid coaching material without a school licence.</li>\n        </ul>\n      </div>\n    </div>\n  </main>"}};
+const RU_PAGE_VIEWS = {"about.html": {"title": "About Raman Sir · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <!-- Wide Educator Profile Banner -->
+    <section class=\"web-hero\" style=\"margin-bottom: 36px;\">
+      <div>
+        <div class=\"web-hero-eyebrow\">ABOUT THE EDUCATOR</div>
+        <h1 class=\"web-hero-title\">Inspiring Minds.<br /><span>Empowering Learners.</span></h1>
+        <p class=\"web-hero-desc\" style=\"margin-bottom: 14px;\">
+          Welcome to Raman Universal English Hub. My mission is to help students learn English easily and confidently.
+        </p>
+        <p class=\"web-hero-desc\" style=\"margin-bottom: 0;\">
+          Through worksheets, lesson PPTs, grammar notes, study materials, question papers, YouTube lessons, and mobile applications, I aim to support learners across India. Raman Universal was created with the vision of making English learning simple, effective, and enjoyable.
+        </p>
+      </div>
+
+      <div class=\"web-hero-profile\">
+        <div class=\"avatar-ring\">
+          <div class=\"avatar-inner\">
+            <img src=\"assets/images/raman_sir.png\" alt=\"Raman Sir\" onerror=\"this.style.display='none'; this.parentElement.innerHTML='👤';\" />
+          </div>
+        </div>
+        <h2 class=\"hero-name\">Raman Sir</h2>
+        <div class=\"role-pill\">RESOURCE PERSON IN ENGLISH</div>
+        <div class=\"hero-location\">📍 Vijayawada, Andhra Pradesh</div>
+      </div>
+    </section>
+
+    <!-- How I Teach (3-Column Grid) -->
+    <section class=\"section-block\">
+      <div class=\"eyebrow\">HOW I TEACH</div>
+      <h2 class=\"page-headline\" style=\"font-size: 26px; margin-bottom: 20px;\">Three things I hold on to in every lesson</h2>
+
+      <div class=\"grid-3\">
+        <div class=\"card\">
+          <div class=\"principle-title\">Real knowledge, not only marks</div>
+          <div class=\"principle-body\">
+            Marks matter, but I want my students to really understand English grammar and carry it into life. When the grammar is clear, the marks follow.
+          </div>
+        </div>
+
+        <div class=\"card\">
+          <div class=\"principle-title\">Simple first</div>
+          <div class=\"principle-body\">
+            Every rule starts with a plain explanation and an everyday example. Hard terms come only after the idea is clear.
+          </div>
+        </div>
+
+        <div class=\"card\">
+          <div class=\"principle-title\">Respect the teacher’s time</div>
+          <div class=\"principle-body\">
+            I know how many hours teachers spend making slides and worksheets. These materials are ready to use, so that time goes back to teaching.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect with Raman Universal (2 x 2 + 1 Grid) -->
+    <section class=\"section-block\">
+      <div class=\"eyebrow\" style=\"margin-bottom: 16px;\">CONNECT WITH RAMAN UNIVERSAL</div>
+      <div class=\"grid-2\">
+        <div class=\"contact-card\">
+          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">🌐</div>
+          <div>
+            <div class=\"contact-label\">OFFICIAL WEBSITE</div>
+            <div class=\"contact-val\">www.ramanuniversal.com</div>
+          </div>
+          <button class=\"copy-btn\" onclick=\"copyText('Official Website', 'www.ramanuniversal.com')\">Copy</button>
+        </div>
+
+        <div class=\"contact-card\">
+          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">▶️</div>
+          <div>
+            <div class=\"contact-label\">YOUTUBE CHANNEL</div>
+            <div class=\"contact-val\">@RUEnglishGrammar</div>
+          </div>
+          <button class=\"copy-btn\" onclick=\"copyText('YouTube Channel', '@RUEnglishGrammar')\">Copy</button>
+        </div>
+
+        <div class=\"contact-card\">
+          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">✉️</div>
+          <div>
+            <div class=\"contact-label\">EMAIL</div>
+            <div class=\"contact-val\">d.ramanarasimha.rao@gmail.com</div>
+          </div>
+          <button class=\"copy-btn\" onclick=\"copyText('Email', 'd.ramanarasimha.rao@gmail.com')\">Copy</button>
+        </div>
+
+        <div class=\"contact-card\">
+          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">💬</div>
+          <div>
+            <div class=\"contact-label\">WHATSAPP</div>
+            <div class=\"contact-val\">+91 9959118123</div>
+          </div>
+          <button class=\"copy-btn\" onclick=\"copyText('WhatsApp', '+91 9959118123')\">Copy</button>
+        </div>
+
+        <div class=\"contact-card contact-card-full\">
+          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">📍</div>
+          <div>
+            <div class=\"contact-label\">ADDRESS</div>
+            <div class=\"contact-val\">Raman Universal English Hub, Vijayawada, Andhra Pradesh, India</div>
+          </div>
+          <button class=\"copy-btn\" onclick=\"copyText('Address', 'Raman Universal English Hub, Vijayawada, Andhra Pradesh, India')\">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motivational Banner -->
+    <footer class=\"site-footer\" style=\"background: var(--footer-grad); border-radius: 22px; padding: 36px 24px;\">
+      <div style=\"color: var(--gold); font-size: 28px; margin-bottom: 12px;\">✨</div>
+      <div style=\"color: var(--text-main); font-size: 24px; font-weight: 600; letter-spacing: 2.5px;\">
+        LEARN EASILY. <span style=\"color: var(--gold);\">TEACH EASILY.</span> SAVE TIME.
+      </div>
+      <hr style=\"width: 120px; border: none; border-top: 1px solid var(--gold); margin: 18px auto 14px;\" />
+      <div style=\"color: var(--text-muted); font-size: 12.5px; letter-spacing: 2px;\">RAMAN UNIVERSAL ENGLISH HUB</div>
+    </footer>
+  </main>"}, "catalog.html": {"title": "Class Catalog · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <div class=\"eyebrow\" id=\"cat-eyebrow\">LESSON PPTS</div>
+    <h1 class=\"page-headline\" id=\"cat-headline\">Class-wise lesson PPTs. Buy one lesson or the full unit.</h1>
+    <p class=\"page-subheadline\" id=\"cat-subheadline\">
+      Class VI to VIII: ₹49 per lesson, or ₹99 for a 3-lesson unit. Class IX and X: ₹59 per lesson, with 30% off on every pack.
+    </p>
+
+    <!-- Class VI to X Selector Pills -->
+    <div class=\"pill-bar\" id=\"class-pills\"></div>
+
+    <!-- Selected Class Content -->
+    <div id=\"class-content\"></div>
+
+    <!-- Trust & Free Sample -->
+    <div id=\"trust-container\"></div>
+  </main>"}, "contact.html": {"title": "Contact &amp; FAQ · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <div class=\"eyebrow\">SUPPORT</div>
+    <h1 class=\"page-headline\" style=\"margin-bottom: 24px;\">Questions about an order or a material? Write to us.</h1>
+
+    <div class=\"grid-2\" style=\"align-items: start;\">
+      <!-- Send a Message Form -> WhatsApp -->
+      <section class=\"card card-strong\">
+        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 16px;\">Send a message</h2>
+        <form id=\"wa-contact-form\">
+          <input type=\"text\" id=\"c-name\" class=\"form-control\" placeholder=\"Your name\" required />
+          <input type=\"email\" id=\"c-email\" class=\"form-control\" placeholder=\"Email address used to buy\" required />
+          <select id=\"c-topic\" class=\"form-control\">
+            <option value=\"I did not receive my files\">I did not receive my files</option>
+            <option value=\"A question about a material\">A question about a material</option>
+            <option value=\"School or bulk licence\">School or bulk licence</option>
+            <option value=\"Refund request\">Refund request</option>
+            <option value=\"Something else\">Something else</option>
+          </select>
+          <textarea id=\"c-msg\" class=\"form-control\" rows=\"4\" placeholder=\"Tell us how we can help\" required></textarea>
+          <button type=\"submit\" class=\"btn-pill\" style=\"width: 100%; padding: 14px; font-size: 15.5px;\">
+            💬 Send via WhatsApp
+          </button>
+        </form>
+      </section>
+
+      <!-- Common Questions -->
+      <section>
+        <div class=\"eyebrow\" style=\"margin-bottom: 12px;\">COMMON QUESTIONS</div>
+
+        <details class=\"faq-item\" open>
+          <summary>I paid but did not get my files. What should I do?</summary>
+          <p>
+            First look in your spam or promotions folder. If nothing arrives within 24 hours, write to us with the email address you used and your Razorpay payment reference, and we will send the files again.
+          </p>
+        </details>
+
+        <details class=\"faq-item\">
+          <summary>Which payment methods can I use?</summary>
+          <p>
+            UPI, debit and credit cards, and net banking, all handled securely by Razorpay.
+          </p>
+        </details>
+
+        <details class=\"faq-item\">
+          <summary>Can I use the files for my whole school?</summary>
+          <p>
+            A normal purchase is for one teacher or student. If several teachers or sections will use the files, please write to us about a school licence first.
+          </p>
+        </details>
+
+        <details class=\"faq-item\">
+          <summary>Can I get a refund?</summary>
+          <p>
+            Digital files are not refundable after delivery, except for missing, duplicate-charged, or damaged files.
+          </p>
+        </details>
+      </section>
+    </div>
+  </main>"}, "dashboard.html": {"title": "Hub Dashboard · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <section class=\"card card-strong\" style=\"background: var(--hero-grad); padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 32px;\">
+      <div style=\"max-width: 720px;\">
+        <div class=\"eyebrow\">ENGLISH HUB STORE</div>
+        <h1 style=\"color: var(--text-main); font-size: 30px; font-weight: 600; margin-bottom: 8px;\">Class VI to X Digital Materials &amp; Grammar Hub</h1>
+        <p style=\"color: var(--text-body); font-size: 15.5px;\">
+          Lesson PPTs, 25 Grammar Decks, Printable Worksheets &amp; Question Papers delivered straight to your email right after checkout.
+        </p>
+      </div>
+      <a href=\"shop.html\" class=\"btn-pill\" style=\"padding: 14px 26px; font-size: 15px;\">
+        🏷️ Shop Class Mega Packs (40% Off)
+      </a>
+    </section>
+
+    <div class=\"eyebrow\">QUICK ACCESS</div>
+    <h2 class=\"page-headline\" style=\"font-size: 25px; margin-bottom: 20px;\">Explore Store &amp; Hub</h2>
+
+    <div class=\"grid-4\">
+      <a href=\"shop.html\" class=\"dash-card\">
+        <span class=\"dash-badge\">40% OFF</span>
+        <div class=\"dash-icon\">🛍️</div>
+        <div class=\"dash-title\">All Materials</div>
+        <div class=\"dash-sub\">Mega Packs · 40% off</div>
+      </a>
+
+      <a href=\"catalog.html?type=ppts\" class=\"dash-card\">
+        <div class=\"dash-icon\">📽️</div>
+        <div class=\"dash-title\">Lesson PPTs</div>
+        <div class=\"dash-sub\">Class VI to X slides</div>
+      </a>
+
+      <a href=\"grammar.html\" class=\"dash-card\">
+        <div class=\"dash-icon\">📖</div>
+        <div class=\"dash-title\">Grammar Topics</div>
+        <div class=\"dash-sub\">25 chapters · PPT + PDF</div>
+      </a>
+
+      <a href=\"catalog.html?type=worksheets\" class=\"dash-card\">
+        <div class=\"dash-icon\">📝</div>
+        <div class=\"dash-title\">Worksheets</div>
+        <div class=\"dash-sub\">Practice sheets</div>
+      </a>
+
+      <a href=\"catalog.html?type=materials\" class=\"dash-card\">
+        <div class=\"dash-icon\">📚</div>
+        <div class=\"dash-title\">Study Materials</div>
+        <div class=\"dash-sub\">Notes &amp; guides</div>
+      </a>
+
+      <a href=\"catalog.html?type=papers\" class=\"dash-card\">
+        <div class=\"dash-icon\">❓</div>
+        <div class=\"dash-title\">Question Papers</div>
+        <div class=\"dash-sub\">Exam practice</div>
+      </a>
+
+      <a href=\"about.html\" class=\"dash-card\">
+        <div class=\"dash-icon\">👤</div>
+        <div class=\"dash-title\">About Raman Sir</div>
+        <div class=\"dash-sub\">Know your teacher</div>
+      </a>
+
+      <a href=\"contact.html\" class=\"dash-card\">
+        <div class=\"dash-icon\">🎧</div>
+        <div class=\"dash-title\">Contact &amp; FAQ</div>
+        <div class=\"dash-sub\">Support &amp; Policies</div>
+      </a>
+    </div>
+  </main>"}, "grammar.html": {"title": "Grammar Topics (25) · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <div class=\"eyebrow\">GRAMMAR TOPICS</div>
+    <h1 class=\"page-headline\">Grammar, topic by topic.</h1>
+    <p class=\"page-subheadline\">
+      25 topics, one for every chapter of the grammar course. Each topic comes as a PPT and a PDF (₹59 each), or save 40% with the Complete Pack. Files arrive in your email right after payment.
+    </p>
+
+    <div id=\"complete-pack-box\"></div>
+
+    <!-- Search & Interactive Practice Bar -->
+    <div class=\"grid-2\" style=\"align-items: center; margin-bottom: 10px;\">
+      <input type=\"text\" id=\"grammar-search\" class=\"search-input\" style=\"margin-bottom: 0;\" placeholder=\"🔍 Search 25 grammar topics (e.g. Tenses, Passive, Modals)...\" />
+
+      <div class=\"card\" style=\"display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 11px 18px; margin-bottom: 0;\">
+        <div style=\"display: flex; align-items: center; gap: 10px;\">
+          <span style=\"font-size: 20px;\">🧠</span>
+          <strong style=\"color: var(--text-main); font-size: 14px;\">Free Interactive Lessons &amp; Quizzes</strong>
+        </div>
+        <div style=\"display: flex; gap: 8px;\">
+          <a href=\"nouns.html\" class=\"btn-outline-pill\" style=\"padding: 6px 14px; font-size: 13px; color: var(--gold);\">Nouns</a>
+          <a href=\"pronouns.html\" class=\"btn-outline-pill\" style=\"padding: 6px 14px; font-size: 13px; color: var(--gold);\">Pronouns</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 25 Topics 2-Column Grid -->
+    <div id=\"topics-list\" class=\"grid-2\" style=\"margin-top: 18px;\"></div>
+
+    <div id=\"trust-container\"></div>
+  </main>"}, "index.html": {"title": "Raman Universal · English Learning Hub", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <!-- Top Product Sample Slides Carousel (Above Welcome Banner) -->
+    <section class=\"sample-carousel-wrap\" id=\"sample-carousel\" aria-label=\"Product Sample Slides Showcase\">
+      <div class=\"sample-carousel-header\">
+        <div style=\"display: flex; align-items: center; gap: 10px;\">
+          <span class=\"sample-live-dot\"></span>
+          <span class=\"eyebrow\" style=\"margin-bottom: 0;\">SAMPLE SLIDES &amp; MATERIALS PREVIEW</span>
+        </div>
+        <div class=\"sample-counter\" id=\"sample-counter\">Slide 1 of 5</div>
+      </div>
+
+      <div class=\"sample-stage\" id=\"sample-stage\">
+        <!-- Rendered dynamically by initHomePage() -->
+      </div>
+
+      <div class=\"sample-controls\">
+        <div class=\"sample-dots\" id=\"sample-dots\"></div>
+        <div style=\"display: flex; align-items: center; gap: 10px;\">
+          <button type=\"button\" class=\"sample-nav-btn\" onclick=\"prevSampleSlide()\" aria-label=\"Previous Slide\">← Prev</button>
+          <button type=\"button\" class=\"sample-nav-btn\" onclick=\"nextSampleSlide()\" aria-label=\"Next Slide\">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Welcome Banner (No duplicate profile card) -->
+    <section class=\"web-hero web-hero-single\">
+      <div>
+        <div style=\"display: flex; align-items: center; gap: 12px; margin-bottom: 12px;\">
+          <img src=\"assets/images/logo.png\" alt=\"R Logo\" style=\"width: 36px; height: 36px;\" />
+          <div class=\"web-hero-eyebrow\" style=\"margin-bottom: 0;\">WELCOME TO ENGLISH LEARNING HUB</div>
+        </div>
+        <h1 class=\"web-hero-title\">Learn easily. <span>Teach easily.</span> Save time.</h1>
+        <p class=\"web-hero-desc\" style=\"max-width: 820px;\">
+          Ready-made English learning and teaching materials for Class VI to X—animated lesson PPTs, 25 grammar chapters, printable worksheets, study guides, and exam-style question papers delivered straight to your email.
+        </p>
+        <div class=\"web-hero-actions\">
+          <a href=\"shop.html\" class=\"btn-pill\" style=\"padding: 13px 26px; font-size: 15px;\">🛍️ Explore All Materials</a>
+          <a href=\"catalog.html?type=ppts\" class=\"btn-outline-pill\" style=\"padding: 13px 24px; font-size: 15px;\">📽️ Browse Lesson PPTs</a>
+          <button type=\"button\" class=\"btn-outline-pill\" style=\"padding: 13px 22px; font-size: 15px;\" onclick=\"openCheckout('Free Sample Lesson PPT', 0, PAYMENT_LINKS.freeSample)\">⬇ Try Free Sample</button>
+          <a href=\"nouns.html\" class=\"btn-outline-pill\" style=\"padding: 13px 22px; font-size: 15px;\">🧠 Free Grammar Quizzes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rotating Quotation Banner -->
+    <section class=\"quote-card\" id=\"quote-card\" title=\"Click for next quote\">
+      <div class=\"quote-top-row\">
+        <div class=\"quote-mark\">“</div>
+        <div class=\"quote-text\" id=\"quote-text\">Learn easily. Teach easily. Save time.</div>
+      </div>
+      <div class=\"quote-bottom-row\">
+        <div class=\"quote-author\" id=\"quote-author\">— Raman Sir</div>
+        <div class=\"quote-dots\" id=\"quote-dots\"></div>
+      </div>
+    </section>
+
+    <!-- What You Will Find (5-Column Full Workarea Grid) -->
+    <section class=\"section-block\">
+      <div class=\"eyebrow\">WHAT YOU WILL FIND</div>
+      <h2 class=\"page-headline\" style=\"margin-bottom: 22px;\">Everything for English, Class VI to X</h2>
+
+      <div class=\"grid-5\">
+        <a href=\"grammar.html\" class=\"card card-hover feature-card-vibrant accent-amber\">
+          <div class=\"icon-badge\">📖</div>
+          <div class=\"feature-title\">Grammar Topics</div>
+          <div class=\"feature-sub\">Simple explanations, examples, practice and quizzes</div>
+          <div class=\"feature-card-cta\">Explore 25 Chapters →</div>
+        </a>
+
+        <a href=\"catalog.html?type=ppts\" class=\"card card-hover feature-card-vibrant accent-sky\">
+          <div class=\"icon-badge\">📽️</div>
+          <div class=\"feature-title\">Lesson PPTs &amp; Decks</div>
+          <div class=\"feature-sub\">Ready-to-use animated slides for the classroom</div>
+          <div class=\"feature-card-cta\">Browse Class Slides →</div>
+        </a>
+
+        <a href=\"catalog.html?type=worksheets\" class=\"card card-hover feature-card-vibrant accent-emerald\">
+          <div class=\"icon-badge\">📝</div>
+          <div class=\"feature-title\">Worksheets</div>
+          <div class=\"feature-sub\">Printable practice sheets for every topic</div>
+          <div class=\"feature-card-cta\">View Worksheets →</div>
+        </a>
+
+        <a href=\"catalog.html?type=materials\" class=\"card card-hover feature-card-vibrant accent-violet\">
+          <div class=\"icon-badge\">📚</div>
+          <div class=\"feature-title\">Study Materials</div>
+          <div class=\"feature-sub\">Clear notes and guides for students and teachers</div>
+          <div class=\"feature-card-cta\">Open Study Guides →</div>
+        </a>
+
+        <a href=\"catalog.html?type=papers\" class=\"card card-hover feature-card-vibrant accent-coral\">
+          <div class=\"icon-badge\">❓</div>
+          <div class=\"feature-title\">Question Papers</div>
+          <div class=\"feature-sub\">Exam-style practice papers and unit tests</div>
+          <div class=\"feature-card-cta\">Practice Papers →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- How I Teach (3-Column Full Workarea Grid) -->
+    <section class=\"section-block\">
+      <div class=\"eyebrow\">HOW I TEACH</div>
+      <h2 class=\"page-headline\" style=\"margin-bottom: 22px;\">Three things I hold on to in every lesson</h2>
+
+      <div class=\"grid-3\">
+        <div class=\"card\">
+          <div class=\"principle-title\">Real knowledge, not only marks</div>
+          <div class=\"principle-body\">
+            Marks matter, but I want my students to really understand English grammar and carry it into life. When the grammar is clear, the marks follow.
+          </div>
+        </div>
+
+        <div class=\"card\">
+          <div class=\"principle-title\">Simple first</div>
+          <div class=\"principle-body\">
+            Every rule starts with a plain explanation and an everyday example. Hard terms come only after the idea is clear.
+          </div>
+        </div>
+
+        <div class=\"card\">
+          <div class=\"principle-title\">Respect the teacher’s time</div>
+          <div class=\"principle-body\">
+            I know how many hours teachers spend making slides and worksheets. These materials are ready to use, so that time goes back to teaching.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Share with Friends & Colleagues -->
+    <section class=\"share-hub-banner\" aria-label=\"Share Raman Universal with Friends\">
+      <div style=\"max-width: 720px;\">
+        <div class=\"eyebrow\" style=\"margin-bottom: 4px;\">SHARE WITH FRIENDS &amp; TEACHERS</div>
+        <h3 style=\"color: var(--text-main); font-size: 20px; font-weight: 700; margin-bottom: 6px;\">Know a teacher or student who needs Class VI–X English materials?</h3>
+        <p style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 0;\">
+          Share Raman Universal English Hub directly on WhatsApp or copy the website link in one tap.
+        </p>
+      </div>
+      <div style=\"display: flex; flex-wrap: wrap; gap: 10px;\">
+        <button type=\"button\" class=\"share-btn-wa\" onclick=\"shareRamanUniversal('whatsapp')\">💬 Share on WhatsApp</button>
+        <button type=\"button\" class=\"btn-outline-pill\" onclick=\"shareRamanUniversal('native')\">📤 Share Link</button>
+      </div>
+    </section>
+
+    <!-- Contact (2x2 Grid across Full Workarea) -->
+    <section class=\"section-block\">
+      <div class=\"eyebrow\">CONTACT</div>
+      <h2 class=\"page-headline\" style=\"margin-bottom: 22px;\">Get in touch</h2>
+
+      <div class=\"grid-2\">
+        <div class=\"contact-card\">
+          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">▶️</div>
+          <a href=\"https://www.youtube.com/@RUEnglishGrammar\" target=\"_blank\" rel=\"noopener\">
+            <div class=\"contact-label\">YOUTUBE</div>
+            <div class=\"contact-val\">@RUEnglishGrammar</div>
+          </a>
+          <button class=\"copy-btn\" onclick=\"copyText('YouTube', '@RUEnglishGrammar')\">Copy</button>
+        </div>
+
+        <div class=\"contact-card\">
+          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">✉️</div>
+          <a href=\"mailto:d.ramanarasimha.rao@gmail.com\">
+            <div class=\"contact-label\">EMAIL</div>
+            <div class=\"contact-val\">d.ramanarasimha.rao@gmail.com</div>
+          </a>
+          <button class=\"copy-btn\" onclick=\"copyText('Email', 'd.ramanarasimha.rao@gmail.com')\">Copy</button>
+        </div>
+
+        <div class=\"contact-card\">
+          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">💬</div>
+          <a href=\"https://wa.me/919959118123\" target=\"_blank\" rel=\"noopener\">
+            <div class=\"contact-label\">WHATSAPP</div>
+            <div class=\"contact-val\">+91 9959118123</div>
+          </a>
+          <button class=\"copy-btn\" onclick=\"copyText('WhatsApp', '+91 9959118123')\">Copy</button>
+        </div>
+
+        <div class=\"contact-card\">
+          <div class=\"icon-badge\" style=\"margin-bottom: 0;\">📍</div>
+          <div>
+            <div class=\"contact-label\">ADDRESS</div>
+            <div class=\"contact-val\">Raman Universal English Hub, Vijayawada, Andhra Pradesh, India</div>
+          </div>
+          <button class=\"copy-btn\" onclick=\"copyText('Address', 'Raman Universal English Hub, Vijayawada, Andhra Pradesh, India')\">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class=\"site-footer\">
+      <div style=\"color: var(--gold); font-size: 24px; margin-bottom: 10px;\">✨</div>
+      <div style=\"color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 2px; margin-bottom: 8px;\">
+        LEARN EASILY. TEACH EASILY. SAVE TIME.
+      </div>
+      <div style=\"color: var(--text-muted); font-size: 13px;\">© Raman Universal English Hub · Vijayawada, Andhra Pradesh</div>
+    </footer>
+  </main>"}, "nouns-quiz.html": {"title": "Nouns Quiz · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <div class=\"eyebrow\">INTERACTIVE TEST</div>
+    <h1 class=\"page-headline\" style=\"margin-bottom: 24px;\">Nouns Quiz</h1>
+    <div id=\"quiz-container\" class=\"grid-2\"></div>
+    <div id=\"quiz-actions\" style=\"margin-top: 24px;\"></div>
+  </main>"}, "nouns.html": {"title": "Nouns · Grammar Lesson · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <div class=\"eyebrow\">FREE INTERACTIVE LESSON</div>
+    <h1 class=\"page-headline\">Nouns</h1>
+    <p class=\"page-subheadline\">Learn the definition, everyday examples, and the five main types of nouns, then test your understanding.</p>
+
+    <div class=\"grid-2\">
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Definition</h2>
+        <p style=\"color: var(--text-main); font-size: 17.5px; line-height: 1.6;\">
+          A noun is the name of a person, place, animal, thing, or idea.
+        </p>
+      </div>
+
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Examples</h2>
+        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.75;\">
+          <strong>Person:</strong> Raman Sir &nbsp;·&nbsp; <strong>Place:</strong> Vijayawada<br />
+          <strong>Animal:</strong> Tiger &nbsp;·&nbsp; <strong>Thing:</strong> Book &nbsp;·&nbsp; <strong>Idea:</strong> Honesty
+        </p>
+      </div>
+
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Types of Nouns</h2>
+        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.75;\">
+          1. Proper Noun<br />
+          2. Common Noun<br />
+          3. Collective Noun<br />
+          4. Material Noun<br />
+          5. Abstract Noun
+        </p>
+      </div>
+
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Practice</h2>
+        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.75;\">
+          Identify the nouns:<br /><br />
+          1. Raman Sir teaches English.<br />
+          2. The tiger lives in the forest.<br />
+          3. Honesty is the best policy.
+        </p>
+      </div>
+    </div>
+
+    <div style=\"margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap;\">
+      <a href=\"nouns-quiz.html\" class=\"btn-pill\" style=\"padding: 14px 28px; font-size: 15.5px;\">📝 Take Nouns Quiz →</a>
+      <a href=\"grammar.html\" class=\"btn-outline-pill\">← Back to Grammar Topics</a>
+    </div>
+  </main>"}, "policies.html": {"title": "Policies · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <div class=\"eyebrow\">LEGAL &amp; USAGE</div>
+    <h1 class=\"page-headline\">Clear rules, so everyone knows where they stand</h1>
+    <div style=\"color: var(--text-muted); font-size: 14px; margin-bottom: 24px;\">Last updated: 13 November 2026</div>
+
+    <div class=\"grid-2\">
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 20px; font-weight: 600; margin-bottom: 12px;\">1. Terms and Conditions</h2>
+        <ul style=\"padding-left: 18px; color: var(--text-body); font-size: 14.5px; line-height: 1.7;\">
+          <li>Raman Universal (ramanuniversal.com) is run by Raman Universal English Hub in Andhra Pradesh, India.</li>
+          <li>All prices are in Indian Rupees (INR). Buyers under 18 should purchase with a parent or guardian.</li>
+          <li>Payments are processed securely by Razorpay. We never see or store your card, UPI, or bank details.</li>
+          <li>Digital files are emailed immediately after successful payment to the email entered at checkout.</li>
+          <li>Governed by the laws of India; disputes fall under courts at Vijayawada, Andhra Pradesh.</li>
+        </ul>
+      </div>
+
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 20px; font-weight: 600; margin-bottom: 12px;\">2. Privacy Policy</h2>
+        <ul style=\"padding-left: 18px; color: var(--text-body); font-size: 14.5px; line-height: 1.7;\">
+          <li>We collect your name, email address, and phone number (if provided) solely to deliver your files, confirm payment, and handle support.</li>
+          <li>We never sell or rent your personal details.</li>
+          <li>You may request access, correction, or deletion of your personal details at d.ramanarasimha.rao@gmail.com under the Digital Personal Data Protection Act, 2023.</li>
+        </ul>
+      </div>
+
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 20px; font-weight: 600; margin-bottom: 12px;\">3. Refund and Cancellation</h2>
+        <ul style=\"padding-left: 18px; color: var(--text-body); font-size: 14.5px; line-height: 1.7;\">
+          <li>Digital files are delivered immediately after payment, so orders cannot be cancelled or refunded after delivery.</li>
+          <li>Write to us within 7 days of payment if: (1) you did not receive files within 24 hours, (2) you were charged twice, or (3) a file is damaged or incorrect.</li>
+          <li>Approved refunds return to your original payment method within 5–7 working days.</li>
+        </ul>
+      </div>
+
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 20px; font-weight: 600; margin-bottom: 12px;\">4. Licence and Usage</h2>
+        <p style=\"color: var(--text-main); font-weight: 700; margin-bottom: 6px;\">YOU MAY:</p>
+        <ul style=\"list-style: none; color: var(--text-body); font-size: 14.5px; line-height: 1.7; margin-bottom: 14px;\">
+          <li>✓ Study from the files yourself.</li>
+          <li>✓ Show the PPTs in your own classes.</li>
+          <li>✓ Print worksheets and question papers for your own students.</li>
+        </ul>
+        <p style=\"color: var(--text-main); font-weight: 700; margin-bottom: 6px;\">YOU MAY NOT:</p>
+        <ul style=\"list-style: none; color: var(--text-body); font-size: 14.5px; line-height: 1.7;\">
+          <li>✕ Sell, rent, or share files on WhatsApp/Telegram groups, websites, or shared drives.</li>
+          <li>✕ Remove the Raman Universal name/logo or use files in paid coaching material without a school licence.</li>
+        </ul>
+      </div>
+    </div>
+  </main>"}, "pronouns-quiz.html": {"title": "Pronouns Quiz · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <div class=\"eyebrow\">INTERACTIVE TEST</div>
+    <h1 class=\"page-headline\" style=\"margin-bottom: 24px;\">Pronouns Quiz</h1>
+    <div id=\"quiz-container\" class=\"grid-2\"></div>
+    <div id=\"quiz-actions\" style=\"margin-top: 24px;\"></div>
+  </main>"}, "pronouns.html": {"title": "Pronouns · Grammar Lesson · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <div class=\"eyebrow\">FREE INTERACTIVE LESSON</div>
+    <h1 class=\"page-headline\">Pronouns</h1>
+    <p class=\"page-subheadline\">Learn how pronouns replace nouns, explore their six categories, and practice identifying them.</p>
+
+    <div class=\"grid-2\">
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Definition</h2>
+        <p style=\"color: var(--text-main); font-size: 17.5px; line-height: 1.6;\">
+          A pronoun is a word used in place of a noun.
+        </p>
+      </div>
+
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Examples</h2>
+        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.65;\">
+          Raman Sir is a teacher.<br />
+          <strong>He</strong> teaches English.<br /><br />
+          The word 'He' is a pronoun.
+        </p>
+      </div>
+
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Types of Pronouns</h2>
+        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.7;\">
+          1. Personal Pronouns<br />
+          2. Demonstrative Pronouns<br />
+          3. Interrogative Pronouns<br />
+          4. Relative Pronouns<br />
+          5. Reflexive Pronouns<br />
+          6. Possessive Pronouns
+        </p>
+      </div>
+
+      <div class=\"card\">
+        <h2 style=\"color: var(--gold); font-size: 21px; font-weight: 600; margin-bottom: 10px;\">Practice</h2>
+        <p style=\"color: var(--text-main); font-size: 17px; line-height: 1.7;\">
+          Identify the pronouns:<br /><br />
+          1. He is reading a book.<br />
+          2. They are playing cricket.<br />
+          3. She teaches English.
+        </p>
+      </div>
+    </div>
+
+    <div style=\"margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap;\">
+      <a href=\"pronouns-quiz.html\" class=\"btn-pill\" style=\"padding: 14px 28px; font-size: 15.5px;\">📝 Take Pronouns Quiz →</a>
+      <a href=\"grammar.html\" class=\"btn-outline-pill\">← Back to Grammar Topics</a>
+    </div>
+  </main>"}, "shop.html": {"title": "All Materials · Shop · Raman Universal", "header": "<header class=\"top-header-bar\">
+    <div class=\"top-bar-left\">
+      <a href=\"index.html\" class=\"top-bar-brand\" aria-label=\"Raman Universal Home\">
+        <img src=\"assets/images/logo.png\" alt=\"Raman Universal Logo\" class=\"top-bar-logo\" />
+        <span class=\"top-bar-title\">Raman Universal</span>
+      </a>
+    </div>
+  </header>", "main": "<main class=\"workarea\">
+    <div class=\"eyebrow\">THE SHOP</div>
+    <h1 class=\"page-headline\">Everything for the English classroom, in one place.</h1>
+    <p class=\"page-subheadline\">
+      Choose what you need, then pick your class. Files arrive in your email right after payment.
+    </p>
+
+    <!-- 5 Category Cards in Full-Width Grid -->
+    <div class=\"grid-3\" style=\"margin-bottom: 32px;\">
+      <a href=\"catalog.html?type=ppts\" class=\"card card-hover feature-card-vibrant accent-sky\" style=\"display: flex; flex-direction: column; justify-content: space-between;\">
+        <div>
+          <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;\">
+            <span class=\"bundle-badge\" style=\"margin: 0;\">AVAILABLE NOW</span>
+            <span style=\"font-size: 24px;\">📽️</span>
+          </div>
+          <div style=\"color: var(--text-main); font-size: 21px; font-weight: 600; margin-bottom: 8px;\">Lesson PPTs</div>
+          <div style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 14px;\">
+            Animated, ready-to-teach slides, lesson by lesson, for Class VI to X.
+          </div>
+        </div>
+        <div style=\"color: var(--gold); font-weight: 700; font-size: 14.5px;\">Browse lesson PPTs →</div>
+      </a>
+
+      <a href=\"grammar.html\" class=\"card card-hover feature-card-vibrant accent-amber\" style=\"display: flex; flex-direction: column; justify-content: space-between;\">
+        <div>
+          <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;\">
+            <span class=\"bundle-badge\" style=\"margin: 0;\">AVAILABLE NOW</span>
+            <span style=\"font-size: 24px;\">📖</span>
+          </div>
+          <div style=\"color: var(--text-main); font-size: 21px; font-weight: 600; margin-bottom: 8px;\">Grammar Topics</div>
+          <div style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 14px;\">
+            25 topics, one for every chapter: sentences, tenses, articles, clauses and more. Each topic has a PPT and a PDF.
+          </div>
+        </div>
+        <div style=\"color: var(--gold); font-weight: 700; font-size: 14.5px;\">Browse grammar topics →</div>
+      </a>
+
+      <a href=\"catalog.html?type=worksheets\" class=\"card card-hover feature-card-vibrant accent-emerald\" style=\"display: flex; flex-direction: column; justify-content: space-between;\">
+        <div>
+          <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;\">
+            <span class=\"bundle-badge\" style=\"margin: 0;\">AVAILABLE NOW</span>
+            <span style=\"font-size: 24px;\">📝</span>
+          </div>
+          <div style=\"color: var(--text-main); font-size: 21px; font-weight: 600; margin-bottom: 8px;\">Worksheets</div>
+          <div style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 14px;\">
+            Printable practice sheets for class work and home tasks, topic by topic.
+          </div>
+        </div>
+        <div style=\"color: var(--gold); font-weight: 700; font-size: 14.5px;\">Browse worksheets →</div>
+      </a>
+
+      <a href=\"catalog.html?type=materials\" class=\"card card-hover feature-card-vibrant accent-violet\" style=\"display: flex; flex-direction: column; justify-content: space-between;\">
+        <div>
+          <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;\">
+            <span class=\"bundle-badge\" style=\"margin: 0;\">AVAILABLE NOW</span>
+            <span style=\"font-size: 24px;\">📚</span>
+          </div>
+          <div style=\"color: var(--text-main); font-size: 21px; font-weight: 600; margin-bottom: 8px;\">Study Materials</div>
+          <div style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 14px;\">
+            Notes, question banks and revision material for each class.
+          </div>
+        </div>
+        <div style=\"color: var(--gold); font-weight: 700; font-size: 14.5px;\">Browse study materials →</div>
+      </a>
+
+      <a href=\"catalog.html?type=papers\" class=\"card card-hover feature-card-vibrant accent-coral\" style=\"display: flex; flex-direction: column; justify-content: space-between;\">
+        <div>
+          <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;\">
+            <span class=\"bundle-badge\" style=\"margin: 0;\">AVAILABLE NOW</span>
+            <span style=\"font-size: 24px;\">❓</span>
+          </div>
+          <div style=\"color: var(--text-main); font-size: 21px; font-weight: 600; margin-bottom: 8px;\">Question Papers</div>
+          <div style=\"color: var(--text-body); font-size: 14.5px; margin-bottom: 14px;\">
+            Exam-style question papers and unit tests for regular practice.
+          </div>
+        </div>
+        <div style=\"color: var(--gold); font-weight: 700; font-size: 14.5px;\">Browse question papers →</div>
+      </a>
+
+      <!-- Mission March SSC-2027 Card inside Grid -->
+      <div class=\"card card-strong\" style=\"display: flex; flex-direction: column; justify-content: space-between; background: var(--hero-grad);\">
+        <div>
+          <div class=\"eyebrow\">MISSION MARCH SSC-2027</div>
+          <div style=\"color: var(--text-main); font-size: 20px; font-weight: 600; margin-bottom: 8px;\">Public exam prep for AP SSC Class X</div>
+          <div style=\"color: var(--text-body); font-size: 14px; margin-bottom: 14px;\">
+            Focused English preparation for the public exam, with grammar, worksheets and practice papers step by step.
+          </div>
+        </div>
+        <div>
+          <a href=\"catalog.html?type=ppts&class=4\" class=\"btn-pill\" style=\"padding: 9px 18px; font-size: 13.5px;\">Explore Class X →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Find Your Class Quick Bar -->
+    <div class=\"card\" style=\"display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 36px;\">
+      <div>
+        <div class=\"eyebrow\" style=\"margin-bottom: 2px;\">FIND YOUR CLASS</div>
+        <div style=\"color: var(--text-body); font-size: 14.5px;\">Jump directly to lesson PPTs and packs for your class</div>
+      </div>
+      <div class=\"pill-bar\" style=\"margin-bottom: 0;\">
+        <a href=\"catalog.html?type=ppts&class=0\" class=\"btn-outline-pill\">Class VI</a>
+        <a href=\"catalog.html?type=ppts&class=1\" class=\"btn-outline-pill\">Class VII</a>
+        <a href=\"catalog.html?type=ppts&class=2\" class=\"btn-outline-pill\">Class VIII</a>
+        <a href=\"catalog.html?type=ppts&class=3\" class=\"btn-outline-pill\">Class IX</a>
+        <a href=\"catalog.html?type=ppts&class=4\" class=\"btn-outline-pill\">Class X</a>
+      </div>
+    </div>
+
+    <!-- All 5 Class Mega Packs in 2-Column Grid -->
+    <div class=\"eyebrow\">CLASS MEGA PACKS</div>
+    <h2 class=\"page-headline\" style=\"font-size: 26px;\">Everything for your class, 40% off</h2>
+    <p class=\"page-subheadline\">
+      Lesson PPTs, worksheets, study materials and question papers for one class in a single pack. One payment, all files by email.
+    </p>
+
+    <div id=\"mega-packs-container\" class=\"grid-2\"></div>
+    <div id=\"trust-container\"></div>
+  </main>"}};
 
 function getNormalizedRoute(urlStr) {
   const u = new URL(urlStr, window.location.href);
