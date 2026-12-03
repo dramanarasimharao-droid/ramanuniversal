@@ -1683,3 +1683,11 @@ html[data-theme="day"] {
   color: #FFFFFF;
   transform: translateY(-1px);
 }
+
+
+/* Hide duplicate top bar on desktop (> 860px) since persistent sidebar already displays logo + title */
+@media (min-width: 861px) {
+  .top-header-bar {
+    display: none;
+  }
+}
